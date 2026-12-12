@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSR Outreach System (demo)</title>
+<!--
+VOICE: a working internal tool for a two-person NGO fundraising team. Plain labels, no marketing.
+IDEA: the real system's layout, rebuilt with fictional data so an employer can click every section.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-band" role="note">Demo with made-up companies and people. Nothing is sent and nothing leaves your browser. Built by Dr Nithin G N for an NGO fundraising team. <a href="#" id="demo-reset">Reset demo</a></div>
+
+<div id="login-screen" class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo"><span class="brand-mark">HF</span><div><div class="lw">Healthy Futures</div><div class="ls">TRUST · sample NGO</div></div></div>
+    <h2>Outreach System</h2>
+    <div class="field"><label>Email</label><input id="li-email" value="asha@healthyfutures.example"></div>
+    <div class="field"><label>Password</label><input id="li-pass" type="password" value="demo"></div>
+    <button class="btn btn-primary" id="li-go" style="width:100%">Sign in</button>
+    <p class="muted" style="font-size:12px;margin-top:12px">Demo: sign in as Asha (sends email) or Ravi (drafts and leads) with password <b>demo</b>. Each person sends from their own mailbox.</p>
+    <div class="login-switch"><button class="btn btn-line" data-as="asha@healthyfutures.example">Use Asha</button><button class="btn btn-line" data-as="ravi@healthyfutures.example">Use Ravi</button></div>
+    <div id="li-err" class="err"></div>
+  </div>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">HF</span><div><div class="brand-name">Healthy Futures</div><div class="brand-sub">Outreach System</div></div></div>
+    <nav>
+      <button class="nav-item active" data-view="leads">All Leads</button>
+      <button class="nav-item" data-view="pipeline">Draft Queue <span class="nav-count" id="nc-drafts"></span></button>
+      <button class="nav-item" data-view="replies">Replies <span class="nav-count" id="nc-replies"></span></button>
+      <button class="nav-item" data-view="dashboard">Dashboard</button>
+      <button class="nav-item" data-view="mca">CSR Data (MCA)</button>
+      <button class="nav-item" data-view="research">CSR Research</button>
+      <button class="nav-item" data-view="funding">Grants &amp; RFPs</button>
+      <button class="nav-item" data-view="proposals">Proposals</button>
+      <button class="nav-item" data-view="knowledge">Knowledge Hub</button>
+      <button class="nav-item" data-view="test">Test Email</button>
+    </nav>
+    <div class="side-actions"><button class="btn btn-side" id="side-import">Import CSV</button></div>
+    <div id="cost-box" class="cost-box"></div>
+    <div class="user-box" id="user-box"></div>
+    <div class="sidebar-foot">Sample NGO for the demo</div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <h1 id="view-title">All Leads</h1>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+    <div id="stat-strip" class="stat-strip"></div>
+    <section id="view-root"></section>
+  </main>
+</div>
+
+<div id="modal-root"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
